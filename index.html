@@ -12,6 +12,8 @@
     .controls{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:2;margin:0;padding:11px 14px;border:1px solid #fff6;border-radius:12px;background:#f9fbefdb;color:#3f513b;font:12px/1.8 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 3px 18px #354a3110;pointer-events:none;user-select:none;backdrop-filter:blur(8px)}
     .controls p{margin:0}.controls kbd{font-family:inherit;font-size:11px;font-weight:600;color:#31452e}.controls .keys{display:inline-block;min-width:90px;margin-right:9px}
     @media(max-width:600px){.controls{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:8px 11px;font-size:11px;line-height:1.7}.controls .keys{min-width:84px}}
+    .credit{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:2;margin:0;color:#3f513b;opacity:.8;text-shadow:0 0 3px #f9fbef,0 0 6px #f9fbef;font:10px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;pointer-events:none;user-select:none}
+    :lang(ja) .controls{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}
     @media(pointer:coarse){.controls-keyboard{display:none}}@media(pointer:fine){.controls-touch{display:none}}
   </style>
 </head>
@@ -31,5 +33,23 @@
       <p>두 손가락 춤 · 세 손가락 저글링</p>
     </div>
   </aside>
+  <p class="credit">Models: Nini (@doniisw) · CC BY-NC 4.0</p>
+  <script>
+  // 언어: ?lang=ko|en|ja → 없으면 브라우저 언어(ko·ja, 그 밖은 en). 오락실·지우개 대소동과 같은 규칙.
+  (()=>{let lang=new URLSearchParams(location.search).get('lang');
+    if(!['ko','en','ja'].includes(lang)){const nav=String(navigator.language||'ko').toLowerCase();lang=nav.startsWith('ko')?'ko':nav.startsWith('ja')?'ja':'en';}
+    document.documentElement.lang=lang;if(lang==='ko')return;
+    const T={
+      en:{title:'Anoko Forest',description:'A quiet forest seen through Anoko\'s eyes. A 3D simulator with Chiikawa, Hachiware and Usagi.',canvas:'Anoko Forest 3D simulator',controls:'Controls',
+        rows:['<span class="keys"><kbd>W A S D</kbd></span>Move · Mouse to look','<span class="keys"><kbd>E</kbd> / Left click</span>Grab','<span class="keys"><kbd>J</kbd> · <kbd>Q</kbd></span>Juggle · Put down','<span class="keys"><kbd>G</kbd> / Right click</span>Eat','<span class="keys"><kbd>T</kbd> · <kbd>Space</kbd></span>Dance · Startle','<span class="keys"><kbd>F</kbd> · <kbd>R</kbd></span>Pet · Reset',
+          'Drag left to move · Drag right to look','Tap to grab/put down · Hold to eat','Two fingers to dance · Three to juggle']},
+      ja:{title:'あの子の森',description:'あの子の目で見る静かな森。ちいかわ、ハチワレ、うさぎと過ごす3Dシミュレーター。',canvas:'あの子の森 3Dシミュレーター',controls:'操作方法',
+        rows:['<span class="keys"><kbd>W A S D</kbd></span>移動 · マウスで視点','<span class="keys"><kbd>E</kbd> / 左クリック</span>つかむ','<span class="keys"><kbd>J</kbd> · <kbd>Q</kbd></span>ジャグリング · 下ろす','<span class="keys"><kbd>G</kbd> / 右クリック</span>食べる','<span class="keys"><kbd>T</kbd> · <kbd>Space</kbd></span>踊る · 驚かす','<span class="keys"><kbd>F</kbd> · <kbd>R</kbd></span>なでる · リセット',
+          '左ドラッグで移動 · 右ドラッグで視点','タップでつかむ/下ろす · 長押しで食べる','2本指で踊る · 3本指でジャグリング']}}[lang];
+    document.title=T.title;document.querySelector('meta[name=description]').content=T.description;
+    document.querySelector('#forest').setAttribute('aria-label',T.canvas);document.querySelector('.controls').setAttribute('aria-label',T.controls);
+    document.querySelectorAll('.controls p').forEach((p,i)=>{p.innerHTML=T.rows[i];});
+  })();
+  </script>
 <script type="module" src="./game.js"></script></body>
 </html>
